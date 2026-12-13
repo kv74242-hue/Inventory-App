@@ -1,3 +1,254 @@
 .card {
   border: 2px solid #facc15;
 }
+
+:root {
+    color: #17211d;
+    font-synthesis: none;
+    text-rendering: optimizelegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #f4f7f4;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+    font-weight: 400
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0
+}
+
+button,
+input,
+select {
+    font: inherit
+}
+
+button {
+    cursor: pointer
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: .55
+}
+
+:focus-visible {
+    outline-offset: 2px;
+    outline: 3px solid #78a98a
+}
+
+.app-shell {
+    width: min(1120px, 100% - 40px);
+    margin: 0 auto;
+    padding: 56px 0 80px
+}
+
+.app-header {
+    margin-bottom: 32px
+}
+
+.eyebrow {
+    color: #47765a;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+    font-size: .76rem;
+    font-weight: 750
+}
+
+.app-header h1 {
+    color: #17211d;
+    letter-spacing: -.045em;
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.1
+}
+
+.app-description {
+    color: #68756e;
+    margin-top: 12px
+}
+
+.inventory-panel {
+    background: #fff;
+    border: 1px solid #e1e9e2;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 12px 35px #1b372512
+}
+
+.inventory-panel form,
+.inventory-toolbar,
+.product-actions,
+.product-edit {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    display: flex
+}
+
+.inventory-panel input,
+.inventory-panel select {
+    color: #17211d;
+    background: #fff;
+    border: 1px solid #d6dfd8;
+    border-radius: 8px;
+    min-height: 42px;
+    padding: 9px 12px
+}
+
+.inventory-panel input::placeholder {
+    color: #849087
+}
+
+.inventory-panel button {
+    color: #263b2d;
+    background: #fff;
+    border: 1px solid #d6dfd8;
+    border-radius: 8px;
+    min-height: 40px;
+    padding: 9px 15px;
+    font-weight: 650
+}
+
+.inventory-panel button:hover:not(:disabled) {
+    background: #f1f6f1
+}
+
+.inventory-panel form>button,
+.primary-button {
+    color: #fff !important;
+    background: #28603d !important;
+    border-color: #28603d !important
+}
+
+.inventory-panel form>button:hover,
+.primary-button:hover {
+    background: #1e4c30 !important
+}
+
+.form-error,
+.load-error {
+    color: #a22d2d;
+    flex-basis: 100%;
+    font-size: .9rem
+}
+
+.inventory-toolbar {
+    border-top: 1px solid #edf1ed;
+    margin-top: 24px;
+    padding-top: 22px
+}
+
+.search-input {
+    flex: 220px
+}
+
+.stock-filter {
+    color: #46564b;
+    white-space: nowrap;
+    align-items: center;
+    gap: 8px;
+    display: inline-flex
+}
+
+.stock-filter input {
+    accent-color: #28603d;
+    min-height: auto
+}
+
+.inventory-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 24px 0;
+    display: grid
+}
+
+.summary-card {
+    background: #f7faf7;
+    border: 1px solid #e4ece5;
+    border-radius: 12px;
+    padding: 18px
+}
+
+.summary-card span {
+    color: #68756e;
+    font-size: .85rem;
+    display: block
+}
+
+.summary-card strong {
+    color: #203629;
+    margin-top: 6px;
+    font-size: 1.4rem;
+    display: block
+}
+
+.product-list {
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid
+}
+
+.product-list>li {
+    border: 1px solid #e7ece8;
+    border-radius: 10px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    display: flex
+}
+
+.product-info {
+    gap: 4px;
+    display: grid
+}
+
+.product-name {
+    color: #203629;
+    font-weight: 700
+}
+
+.product-meta {
+    color: #68756e;
+    font-size: .9rem
+}
+
+.out-of-stock {
+    color: #a22d2d
+}
+
+.empty-state {
+    color: #68756e;
+    text-align: center;
+    padding: 30px 12px
+}
+
+@media (width<=640px) {
+    .app-shell {
+        width: min(100% - 24px, 1120px);
+        padding-top: 34px
+    }
+
+    .inventory-panel {
+        padding: 18px
+    }
+
+    .inventory-summary {
+        grid-template-columns: 1fr
+    }
+
+    .inventory-panel form>input {
+        flex: 100%
+    }
+}

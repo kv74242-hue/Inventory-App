@@ -31,13 +31,13 @@ const handleSubmit = (event) => {
 }
 
 return(
-  <form onSubmit={handleSubmit}>
+  <form className="product-form" onSubmit={handleSubmit}>
    <input type="text" placeholder="Title" value={title} onChange={(event)=> setTitle(event.target.value)}/>
    <input type="number" placeholder="Price" value={price} onChange={(event)=>setPrice(event.target.value)}/>
    <input type="text" placeholder="Category" value={selectedCategory} onChange={(event)=>setSelectedCategory(event.target.value)}/>
    <input type="number" placeholder="Stock" value={stock} onChange={(event)=>setStock(event.target.value)}/>
    <button type="submit">Add product</button>
-   {error && <p style={{color: 'red'}}>{error}</p>} 
+   {error && <p className="error-message">{error}</p>} 
   </form>
  )}
 

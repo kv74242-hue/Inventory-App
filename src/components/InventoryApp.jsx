@@ -79,18 +79,19 @@ const handleReloadApiData = async () => {
   }
 }
 fetchProduct()
-},[])
+},[products.length, setProducts])
 
 return (
-<div>
+<div className="inventory-app">
  <ProductForm onUpdateProduct={handleOnUpdateProduct} />
+ <div className="inventory-controls">
  <input
   type="text"
   placeholder="Search by title"
   value={searchQuery}
   onChange={(event) => setSearchQuery(event.target.value)}
  />
- <label>
+ <label className="stock-filter">
  <input type="checkbox"
  checked={inStockOnly}
  onChange={(event) => setInStockOnly(event.target.checked)}
@@ -103,11 +104,15 @@ return (
   <option value="low-to-high">Price: Low to High</option>
   <option value="high-to-low">Price: High to Low</option>
 </select>
+ </div>
 
+<div className="inventory-stats">
 <p>Total Products: {totalProducts}</p>
 <p>Out of Stock Count: {outOfStockCount}</p>
 <p>Total Inventory Value: ${totalInventoryValue.toFixed(2)}</p>
+</div>
 
+<div className="inventory-actions">
 <button
   type="button"
   onClick={handleReset}
@@ -122,13 +127,15 @@ return (
 <button type="button" onClick={handleReloadApiData}>
   Reload API Data
 </button>
+</div>
 
-{error && <p style={{ color: 'red' }}>{error}</p>}
+{error && <p className="error-message">{error}</p>}
+{isLoading && <p>Loading products...</p>}
 
 {sortedProducts.length === 0 ? (
   <p>No products found</p>
 ) : (
-  <ul>
+  <ul className="product-list">
     {sortedProducts.map((product) => (
       <ProductItem
         key={product.id}

@@ -1,19 +1,35 @@
-# React + Vite
+# Storefront Inventory Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A client-side inventory management application built with React and Vite. The app seeds initial catalog data from the DummyJSON REST API, persists all user edits in `localStorage`, and computes live inventory valuation metrics during render without external state or UI libraries.
 
-Currently, two official plugins are available:
+**Live Demo:** https://inventory-app-eight-lyart.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **API Seeding & Persistence:** Fetches 15 initial products from `dummyjson.com/products` on first load and persists subsequent changes across page reloads via a custom `useLocalStorage` hook.
+- **Validated Product Creation:** Controlled form inputs with numeric validation requiring a non-empty title, category, positive price, and non-negative stock count.
+- **Inline Row Editing:** Row-isolated edit mode supporting live updates to title, price, and stock, with validation on save and full state revert on cancel.
+- **Search, Filter & Non-Mutating Sort:** Real-time case-insensitive title search, an **In Stock Only** filter, price sorting (`Low to High` / `High to Low`) on a shallow array copy, and a one-click **Reset Filters** action.
+- **Live Inventory Metrics:** Derived metrics tracking **Total Products**, **Out of Stock Count**, and **Total Inventory Value** (`price * stock`).
+- **Catalog Reset:** **Reload API Data** control to re-fetch default catalog items and overwrite local storage.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- **Frontend:** React (Hooks: `useState`, `useEffect`, custom `useLocalStorage`), JavaScript (ES6+)
+- **Build Tool:** Vite
+- **Data & Persistence:** DummyJSON REST API, Browser `localStorage`
+- **Deployment:** Vercel
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run Locally
 
-# Live Website Link 
-  Link : https://inventory-app-eight-lyart.vercel.app/
+```bash
+git clone [https://github.com/YOUR-USERNAME/storefront-inventory-manager.git](https://github.com/YOUR-USERNAME/storefront-inventory-manager.git)
+cd storefront-inventory-manager
+npm install
+npm run dev
+Replace `YOUR-USERNAME` in the clone URL, push the file, and paste `[https://inventory-app-eight-lyart.vercel.app/](https://inventory-app-eight-lyart.vercel.app/)` into the **About → Website** field on the right sidebar of your GitHub repository:
+
+```bash
+git add README.md
+git commit -m "Add README with live Vercel demo link"
+git push

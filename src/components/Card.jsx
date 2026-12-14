@@ -8,8 +8,8 @@ function Card({ title, children, className = "" }) {
 
   return (
     <section className={`card ${className}`}>
-      <h2>{title}</h2>
-      <div>
+      <h2 className="card-header">{title}</h2>
+      <div className="card-body">
         <button type="button" onClick={handleToggle}>
           {isExpanded ? 'Hide' : 'Show'}
         </button>
